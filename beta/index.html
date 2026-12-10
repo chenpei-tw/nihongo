@@ -672,6 +672,8 @@ main{max-width:980px!important;margin:0 auto!important}
 .bar .nav{margin-left:auto}
 .subnav{padding:10px 0!important}
 .subnav .seg{display:flex;width:calc(min(980px,100%) - 2*max(4vw,16px));margin:0 auto!important}
+
+.hgrid.one{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -943,9 +945,8 @@ function home(){
       <span>連續 ${st} 天・今天答對 ${lg.n?Math.round(lg.c/lg.n*100):0}%</span>
       <button class="btn" id="hStart">開始今日學習</button></div>
   </section>
-  <div class="hgrid">
+  <div class="hgrid one">
     <button class="hcard" id="hPlan"><span class="k">本週・第 ${wi+1} 週</span><b>${esc(wk.title)}</b><span class="s">${esc(wk.phase)}</span></button>
-    <button class="hcard" id="hExam"><span class="k">N4 考試</span><b class="big">${daysToExam()}<small> 天</small></b><span class="s">2027 年 7 月 4 日</span></button>
   </div>
   ${nextD?`<h3 class="hsec">今日會話</h3><button class="hcard wide c-${nextD.cat}" id="hDl"><span class="dcat">${KCAT[nextD.cat]}</span><b>${esc(nextD.title)}</b><span class="s">${esc(nextD.desc)}</span></button>`:''}
   <h3 class="hsec">快速練習</h3>
@@ -958,7 +959,7 @@ function home(){
   <h3 class="hsec">今日一字</h3>
   <button class="hcard wide word" id="hWord"><span class="w">${w[11]}</span><span class="s">${esc(w[4])}・${esc(w[3])}</span></button>
   <p class="foot">${docRef?'進度存在你的 Claude 帳號，手機、電腦會同步。':mem?'進度存在這台裝置的瀏覽器。換裝置請到「我的 → 學習紀錄 → 備份／搬移進度」。':'這個瀏覽器不能存檔，關掉頁面後進度會消失。'}</p>`;
-  $('hStart').onclick=()=>go('prac',{deck:'all'});$('hPlan').onclick=()=>go('plan');$('hExam').onclick=()=>go('plan');
+  $('hStart').onclick=()=>go('prac',{deck:'all'});$('hPlan').onclick=()=>go('plan');
   const hd=$('hDl');if(hd)hd.onclick=()=>go('kaiwa',nextD.id);
   $('hWord').onclick=()=>openDetail(w[0]);
   $('v-home').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;
