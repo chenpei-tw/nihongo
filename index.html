@@ -1055,6 +1055,32 @@ details.set{border-top:1px solid var(--rule);padding-top:12px}
 details.set summary{font:600 14px var(--sans);color:#4f6356;cursor:pointer}
 .tools select,.tools input,.opts select,.fset input{border-radius:3px!important}
 @media(max-width:700px){.tools{flex-wrap:wrap}.tools input[type=search]{flex:1 1 100%!important;width:100%}.tools select{flex:1 1 40%}}
+
+/* ===== 圓角層：蓋過 editorial 的直角 ===== */
+:root{--r-lg:16px;--r-md:12px;--r-sm:8px}
+.panel,.card,.tcard,.deck,.wk,.kc,.kn,.dcard,.lcard,.stat,.weekly,.wcard,.streakcard,.tile,
+#gbody .gcard,.klines.mail,.ktool,.sheet .sbox{border-radius:var(--r-lg)!important}
+.sheet .sbox{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+@media(min-width:700px){.sheet .sbox{border-radius:var(--r-lg)!important}}
+#gbody .gcard{border-top:1px solid var(--rule)!important;box-shadow:inset 0 3px 0 var(--forest)!important}
+.btn,select,input[type=search],input[type=number],.typebox input,textarea,.tools select,.tools input,.opts select,.fset input,
+.ch,.lessons button,.lvseg,.seg{border-radius:var(--r-md)!important}
+.lvseg button,.seg button{border-radius:var(--r-sm)!important}
+.chip2,.vlink,.gref button,.waud,.favb:not(.ic),.tag,#gbody .cat,#gbody .unit,.lvtag,.colloc span,.fxb,.dcat,#gbody .chip{border-radius:999px!important}
+#gbody .key,#gbody .diag,.note{border-radius:var(--r-sm)!important}
+.row,.erri,.stack,.trow{border-radius:var(--r-md)!important}
+/* 列表項目（文法目錄、待辦）維持分隔線，不加圓角 */
+.gi,.tasks li{border-radius:0!important}
+.side,.mainarea .topbar{border-radius:0!important}
+.nl{border-radius:var(--r-md)!important}
+.bsym{border-radius:var(--r-md)}
+.snote{border-radius:var(--r-md)}
+.goalcard,.feat,.fmain,.tlist,.empty,.gmore,.favl,.qtools a,.qtools button{border-radius:var(--r-lg)!important}
+.goalcard,.feat{overflow:hidden}
+.pill,.rbtn,.tlink,.tck,.hamb{border-radius:999px!important}
+.sfoot,.favr,.wex{border-radius:var(--r-md)!important}
+.dcard{border-top:1px solid var(--rule)!important;box-shadow:inset 0 3px 0 var(--c)!important}
+.bars>*>*,.bars i,.bars b{border-radius:8px 8px 3px 3px}
 </style>
 </head>
 <body>
