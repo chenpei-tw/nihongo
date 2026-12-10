@@ -1218,7 +1218,7 @@ function home(){
       <div class="wex"><span>EXAMPLE</span><p class="jp">${ruby(w[5])}</p><small>${esc(w[6])}</small></div>
       <div class="wbtns"><button class="waud" id="hSay">🔈 聆聽發音</button><button class="waud" id="hWord">看完整用法</button></div></div>
      <div class="qtools"><div class="shd"><div><p class="eyebrow">TOOLS FOR YOU</p><h2>快速工具</h2></div></div>
-      ${[['loop','洗腦循環','日文→中文→日文自動連播'],['match','連連看','日文配中文，計時挑戰'],['exam','日檢題型','漢字讀法、文法、聽解混合 10 題'],['fav','我的收藏',Object.keys(S.fav).length+' 個收藏']].map(([k,a,b])=>`<button data-tool="${k}"><span class="toi">${nic(ICK[k],16)}</span><span><b>${a}</b><small>${b}</small></span><span class="tch">›</span></button>`).join('')}</div>
+      ${[['loop','洗腦循環','日文→中文→日文自動連播'],['match','連連看','日文配中文，慢慢配'],['exam','日檢題型','漢字讀法、文法、聽解混合 10 題'],['fav','我的收藏',Object.keys(S.fav).length+' 個收藏']].map(([k,a,b])=>`<button data-tool="${k}"><span class="toi">${nic(ICK[k],16)}</span><span><b>${a}</b><small>${b}</small></span><span class="tch">›</span></button>`).join('')}</div>
    </aside></section>`;
   const V=$('v-home');
   $('toStats').onclick=$('toStats2').onclick=()=>go('stats');
@@ -1501,7 +1501,7 @@ function setupView(){
    <div class="sec-h"><h3>聽與玩</h3><span>通勤聽、零碎時間玩</span></div>
    <div class="panel"><div class="opts" style="margin-top:0"><select id="pSrc" aria-label="單字來源">${SRCS().map(([v,t])=>`<option value="${esc(v)}" ${v===defaultSrc()?'selected':''}>${esc(t)}</option>`).join('')}</select>
     <button class="btn" id="pLoop">洗腦循環</button><button class="btn ghost" id="pMatch">連連看</button></div>
-    <p class="small" style="margin-top:8px">洗腦循環：日文 → 中文 → 日文 → 例句自動連播。連連看：6 組日文配中文，計時挑戰，配錯的進錯題本。</p></div>
+    <p class="small" style="margin-top:8px">洗腦循環：日文 → 中文 → 日文 → 例句自動連播。連連看：6 組日文配中文，不計時，配錯的進錯題本。</p></div>
    <div class="sec-h"><h3>日檢題型練習</h3><span>從你學過的內容出題</span></div>
    <div class="panel"><div class="opts" style="margin-top:0">
     <select id="eType" aria-label="題型">${[['mix','混合'],['yomi','漢字讀法'],['hyoki','表記（假名→漢字）'],['bun','文脈規定（填單字）'],['gram','文法填空'],['star','★排序'],['listen','聽解']].map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>
@@ -1872,19 +1872,18 @@ function renderMatch(){
   const rounds=Math.ceil(mt.src.length/6);if(mt.r>=rounds){mt.r=0;mt.src=shuffle(mt.src)}
   let set=mt.src.slice(mt.r*6,mt.r*6+6);if(set.length<3&&mt.src.length>=6)set=set.concat(shuffle(mt.src.filter(x=>!set.includes(x))).slice(0,6-set.length));
   mt.cur={set,sel:null,done:0,miss:0,t0:Date.now()};
-  $('v-prac').innerHTML=`${playHead()}<div class="mtop"><span>第 ${mt.r+1} / ${rounds} 組</span><b id="mTime">0.0 秒</b><span id="mMiss">失誤 0</span></div>
+  $('v-prac').innerHTML=`${playHead()}<div class="mtop"><span>第 ${mt.r+1} / ${rounds} 組</span><span id="mMiss">失誤 0</span></div>
    <div class="mboard"><div>${shuffle(set).map(c=>`<button class="tile jp" data-s="L" data-i="${c[0]}">${esc(c[1])}</button>`).join('')}</div><div>${shuffle(set).map(c=>`<button class="tile" data-s="R" data-i="${c[0]}">${esc(c[4])}</button>`).join('')}</div></div>
    <p class="small" style="text-align:center">先點日文、再點對應的中文。點日文時會唸出來。</p><div id="mRes"></div>`;
   $('qEnd').onclick=()=>{clearInterval(mt.timer);sess=null;setupView()};
-  mt.timer=setInterval(()=>{const e=$('mTime');if(!e)return clearInterval(mt.timer);e.textContent=((Date.now()-mt.cur.t0)/1000).toFixed(1)+' 秒'},100);
   $('v-prac').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
     const m=mt.cur;if(b.classList.contains('ok'))return;
     if(b.dataset.s==='L')play(C[+b.dataset.i],'w',null);
     if(!m.sel||m.sel.dataset.s===b.dataset.s){m.sel&&m.sel.classList.remove('sel');m.sel=b;b.classList.add('sel');return}
     const a=m.sel;m.sel=null;a.classList.remove('sel');
     if(a.dataset.i===b.dataset.i){[a,b].forEach(x=>x.classList.add('ok'));
-      if(++m.done===m.set.length){clearInterval(mt.timer);const sec=((Date.now()-m.t0)/1000).toFixed(1);
-        $('mRes').innerHTML=`<div class="panel" style="text-align:center;margin-top:16px"><div class="cd" style="justify-content:center"><b>${sec}</b><span class="small">秒・失誤 ${m.miss} 次</span></div><div class="btns" style="justify-content:center"><button class="btn ghost" id="mAgain">再玩這組</button><button class="btn" id="mNext">下一組 →</button></div></div>`;
+      if(++m.done===m.set.length){
+        $('mRes').innerHTML=`<div class="panel" style="text-align:center;margin-top:16px"><div class="cd" style="justify-content:center"><b>${m.set.length}</b><span class="small">組全部配對完成・失誤 ${m.miss} 次</span></div><div class="btns" style="justify-content:center"><button class="btn ghost" id="mAgain">再玩這組</button><button class="btn" id="mNext">下一組 →</button></div></div>`;
         $('mAgain').onclick=()=>renderMatch();$('mNext').onclick=()=>{mt.r++;renderMatch()}}}
     else{m.miss++;$('mMiss').textContent='失誤 '+m.miss;const L2=a.dataset.s==='L'?a:b,k='v:'+L2.dataset.i,e=S.err[k]||{n:0};S.err[k]={n:e.n+1,t:Date.now()};save();
       [a,b].forEach(x=>{x.classList.remove('bad');void x.offsetWidth;x.classList.add('bad')})}
